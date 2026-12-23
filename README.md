@@ -17,7 +17,7 @@ bin/run cheminformatics claude-opus-5-5 --login ~/claude-token
 
 ## Runs
 
-A run lands in `runs/<test>/<model>/<UTC timestamp>/`: `run.json` (model, harness, effort and a hash of the VM and prompt), `transcript.jsonl`, `tree.tar.zst`, `check.log`, `console.log` and `metrics.json` (time, tokens, tool calls, test and clippy results). Each run also gets a holistic `summary.md` written by the model named in `SUMMARIZER`; changing that model means regenerating every summary.
+A run lands in `runs/<test>/<model>/<UTC timestamp>/`: `run.json` (model, harness, effort and a hash of the VM and prompt), `transcript.jsonl`, `tree.tar.zst`, `check.log`, `console.log` and `metrics.json` (time, tokens, tool calls, test and clippy results). `SUMMARIZER` names the model that is to write a holistic `summary.md` for each run; changing that model means regenerating every summary.
 
 - Every run boots a fresh VM with 2 vCPUs, 3 GB RAM and a 32 GB disk. The guest gets the prompt, never this repository, and reaches only the Nix cache, crates.io, GitHub and the model API.
 - The login stays on the host, which adds it to the guest's Messages API requests: the guest can use it but never read it, so no artifact can carry it.
